@@ -23,8 +23,11 @@ class HealthServiceProvider extends ServiceProvider
             __DIR__ . '/config/healthcheck.php' => config_path('healthcheck.php'),
         ], 'healthcheck-config');
 
-        // Enregistrement de la route — sans throttle, sans auth
-        Route::withoutMiddleware('throttle')
+        // La route est enregistrée dans le groupe "api" (préfixe + middleware)
+        // pour s'intégrer exactement comme les routes de routes/api.php.
+        Route::middleware('api')
+            ->prefix('api')
+            ->withoutMiddleware('throttle')
             ->get(
                 config('healthcheck.path', '/health'),
                 [HealthController::class, 'check']
