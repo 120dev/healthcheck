@@ -1,5 +1,5 @@
 {
-    "name": "120dev/laravel-healthcheck",
+    "name": "120dev/healthcheck",
     "description": "Healthcheck endpoint for GAO Laravel APIs",
     "type": "library",
     "license": "proprietary",
