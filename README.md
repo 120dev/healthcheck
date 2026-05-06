@@ -1,11 +1,12 @@
-# gao/laravel-healthcheck
+# 120dev/healthcheck
 
-Package Laravel pour exposer un endpoint `/health` sur toutes les APIs GAO.
+Package Laravel pour exposer un endpoint `/health` sur toutes vos APIs.
 
 ## Installation
 
 ```bash
-composer require gao/laravel-healthcheck
+composer config repositories.healthcheck vcs https://github.com/120dev/healthcheck.git
+composer require 120dev/healthcheck:^1.0
 ```
 
 Le `HealthServiceProvider` est auto-découvert via le `extra.laravel` de `composer.json`.
@@ -20,14 +21,14 @@ Variables `.env` disponibles :
 
 | Variable | Défaut | Description |
 |---|---|---|
-| `HEALTHCHECK_PATH` | `/health` | URI de l'endpoint |
+| `HEALTHCHECK_PATH` | `/health` | URI de l'endpoint (sans préfixe `api`) |
 | `HEALTHCHECK_DB_CONNECTIONS` | _(vide)_ | Connexions DB à tester, séparées par `,` |
 
 Exemple `.env` :
 
 ```dotenv
 HEALTHCHECK_PATH=/health
-HEALTHCHECK_DB_CONNECTIONS=extranetbase,mysql_nga_1001base,mysql_gao_local
+HEALTHCHECK_DB_CONNECTIONS=default,secondary,analytics
 ```
 
 ## Comportement
@@ -57,3 +58,17 @@ Chaque check peut être désactivé individuellement dans `config/healthcheck.ph
 ],
 ```
 
+## Exemple de réponse (APP_DEBUG=true)
+
+```json
+{
+  "status": "ok",
+  "timestamp": "2026-01-01T12:00:00+00:00",
+  "checks": {
+    "app":     { "status": "ok", "environment": "production", "php_version": "8.3.0", "laravel": "12.0.0" },
+    "db":      { "status": "ok", "connections": { "default": "ok", "secondary": "ok" } },
+    "cache":   { "status": "ok", "driver": "redis" },
+    "storage": { "status": "ok", "disk": "local" }
+  }
+}
+```
