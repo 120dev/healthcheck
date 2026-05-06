@@ -1,0 +1,25 @@
+{
+    "name": "gao/laravel-healthcheck",
+    "description": "Healthcheck endpoint for GAO Laravel APIs",
+    "type": "library",
+    "license": "proprietary",
+    "require": {
+        "php": "^8.2",
+        "laravel/framework": "^11|^12"
+    },
+    "autoload": {
+        "psr-4": {
+            "Gao\\Healthcheck\\": "src/"
+        }
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "Gao\\Healthcheck\\HealthServiceProvider"
+            ]
+        }
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true
+}
+
